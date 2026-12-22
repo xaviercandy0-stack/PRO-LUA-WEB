@@ -1,0 +1,321 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oxanium", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #09090b;
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Precision masked dot grid on matte carbon */
+.prolua-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse 74% 66% at 50% 50%, #000 18%, transparent 100%);
+  mask-image: radial-gradient(ellipse 74% 66% at 50% 50%, #000 18%, transparent 100%);
+}
+
+/* Restrained studio emerald ambient glow */
+.prolua-aura {
+  background:
+    radial-gradient(720px 320px at 50% 48%, rgba(16, 185, 129, 0.09), transparent 72%),
+    radial-gradient(420px 240px at 12% 10%, rgba(52, 211, 153, 0.055), transparent 70%),
+    radial-gradient(420px 240px at 88% 90%, rgba(16, 185, 129, 0.05), transparent 70%);
+  animation: ambient-breathe 8s ease-in-out infinite;
+}
+
+@keyframes ambient-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Whisper-quiet sweeping highlight line */
+@keyframes scan-glide {
+  0% {
+    transform: translateY(-25vh);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(120vh);
+    opacity: 0;
+  }
+}
+
+.prolua-scanline {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.018) 70%,
+    rgba(52, 211, 153, 0.065) 100%
+  );
+  animation: scan-glide 11s linear infinite;
+}
+
+/* Crisp chamfered hardware-inspired button geometry */
+.prolua-chamfer {
+  clip-path: polygon(
+    7px 0%,
+    100% 0%,
+    100% calc(100% - 7px),
+    calc(100% - 7px) 100%,
+    0% 100%,
+    0% 7px
+  );
+}
+
+.prolua-chamfer-sm {
+  clip-path: polygon(
+    5px 0%,
+    100% 0%,
+    100% calc(100% - 5px),
+    calc(100% - 5px) 100%,
+    0% 100%,
+    0% 5px
+  );
+}
+
+/* Primary refined studio-emerald button (high contrast, zero cheap neon) */
+.prolua-btn-primary {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  color: #03150e;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18) inset, 0 8px 24px rgba(16, 185, 129, 0.16);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.2s ease;
+}
+
+.prolua-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35) inset, 0 10px 28px rgba(16, 185, 129, 0.26);
+}
+
+.prolua-btn-primary:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+/* Neutral matte-graphite secondary button */
+.prolua-btn-ghost {
+  background: linear-gradient(180deg, rgba(28, 30, 35, 0.94) 0%, rgba(19, 20, 24, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e4e4e7;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.22s ease;
+}
+
+.prolua-btn-ghost:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.prolua-btn-ghost:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+/* Subtle sweeping light sheen */
+.prolua-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.prolua-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 80%
+  );
+  transform: translateX(-115%);
+  transition: transform 0.58s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.prolua-btn:hover:not(:disabled)::after {
+  transform: translateX(115%);
+}
+
+/* Typing caret */
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.nexo-cursor {
+  animation: cursor-blink 0.85s steps(1, end) infinite;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.45);
+}
+
+/* Corner border draw-in choreography */
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes draw-y {
+  from {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.prolua-draw-x {
+  animation: draw-x 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.prolua-draw-y {
+  animation: draw-y 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Central stage & modal compositor-only entrances */
+@keyframes stage-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.prolua-stage-enter {
+  animation: stage-enter 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+@keyframes backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.prolua-backdrop {
+  animation: backdrop-enter 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.prolua-modal {
+  animation: modal-enter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes msg-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.prolua-msg-in {
+  animation: msg-enter 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle dark neutral scrollbar */
+.nexo-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.nexo-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 16, 18, 0.6);
+}
+
+.nexo-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.nexo-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(52, 211, 153, 0.55);
+}
+
+/* Subtle architectural output reveal inside the landing console */
+@keyframes out-reveal {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.prolua-out-line {
+  animation: out-reveal 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Quiet oversized geometric diamond drift behind the stage */
+@keyframes drift-slow {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(3deg) scale(1.02);
+    opacity: 0.62;
+  }
+}
+
+.prolua-watermark {
+  animation: drift-slow 18s ease-in-out infinite;
+}
+

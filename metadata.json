@@ -1,0 +1,6 @@
+{
+  "name": "NEXO 3D",
+  "description": "Entorno 3D interactivo en blanco y negro con interfaz verde estilo hacker y terminal de comandos en tiempo real.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
